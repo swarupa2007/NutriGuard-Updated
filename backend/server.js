@@ -1,7 +1,3 @@
-const dns = require("dns");
-
-
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const express = require("express");
 const cors = require("cors");
@@ -11,9 +7,9 @@ require("dotenv").config();
 const productRoutes = require("./routes/productRoutes");
 const ocrRoutes = require("./routes/ocrRoutes");
 const ingredientRoutes = require("./routes/ingredientRoutes");
-const app = express();
 
-const PORT = 5000;
+const app = express();
+const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
@@ -30,15 +26,20 @@ app.get("/", (req, res) => {
     message: "NutriGuard backend is running",
   });
 });
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => {
+
+// Connect to MongoDB and start server
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI);
     console.log("MongoDB connected");
-  })
-  .catch((error) => {
-    console.error("MongoDB connection failed:", error);
-  });
-// Start server
-app.listen(PORT, () => {
-  console.log(`NutriGuard backend running on http://localhost:${PORT}`);
-});
+
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`NutriGuard backend running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
+}
+
+startServer();
