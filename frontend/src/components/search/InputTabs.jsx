@@ -1,7 +1,7 @@
+
 import { useState } from "react";
 
 import SearchTab from "./SearchTab";
-import BarcodeTab from "../scanner/BarcodeTab";
 import OCRTab from "../ocr/OCRTab";
 
 function InputTabs({
@@ -11,7 +11,6 @@ function InputTabs({
 }) {
   const [activeTab, setActiveTab] = useState("search");
   const [searchFailed, setSearchFailed] = useState(false);
-  const [barcodeFailed, setBarcodeFailed] = useState(false);
 
   const openAddProduct = () => {
     setActiveTab("ocr");
@@ -30,17 +29,6 @@ function InputTabs({
           }`}
         >
           Search
-        </button>
-
-        <button
-          onClick={() => setActiveTab("barcode")}
-          className={`px-5 py-2 rounded-lg transition ${
-            activeTab === "barcode"
-              ? "bg-emerald-500 text-white"
-              : "bg-gray-800 text-gray-300 hover:bg-gray-700"
-          }`}
-        >
-          Barcode
         </button>
 
         <button
@@ -64,13 +52,6 @@ function InputTabs({
           />
         )}
 
-        {activeTab === "barcode" && (
-          <BarcodeTab
-            setSelectedProduct={setSelectedProduct}
-            onBarcodeResult={setBarcodeFailed}
-          />
-        )}
-
         {activeTab === "ocr" && (
           <OCRTab
             setSelectedProduct={setSelectedProduct}
@@ -88,7 +69,7 @@ function InputTabs({
 
           <p className="text-gray-400 mt-2">
             This product was not found using Name Search.
-            Please try searching by Barcode or add it manually.
+            Please check the product name or add it manually.
           </p>
 
           <button
@@ -100,35 +81,13 @@ function InputTabs({
         </div>
       )}
 
-      {/* Barcode Failure Message */}
-      {barcodeFailed && activeTab === "barcode" && (
-        <div className="mt-6 bg-gray-800 border border-orange-500/40 rounded-lg p-5">
-          <h3 className="text-xl font-semibold text-orange-400">
-            Product Not Found
-          </h3>
-
-          <p className="text-gray-400 mt-2">
-            This product was not found using the Barcode.
-            You can add it manually using the Add Product tab.
-          </p>
-
-          <button
-            onClick={openAddProduct}
-            className="mt-4 px-5 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-semibold transition"
-          >
-            Add Product Manually
-          </button>
-        </div>
-      )}
-
-      {/* Manual Entry Option After Search or Barcode */}
-      {(activeTab === "search" || activeTab === "barcode") && (
+      {/* Manual Entry Option After Search */}
+      {activeTab === "search" && (
         <div className="mt-6 bg-gray-800 border border-gray-700 rounded-lg p-5">
-
           <p className="text-gray-400 mt-2">
-            If the product information above is incorrect, displayed in the
-            wrong language, or missing ingredients, you can add the correct
-            product manually.
+            If the product information is incorrect, displayed in the
+            wrong language, or missing ingredients, you can add the
+            correct product manually.
           </p>
 
           <button
@@ -140,16 +99,16 @@ function InputTabs({
         </div>
       )}
 
-{/* Analyze Instructions */}
-{(activeTab === "search" || activeTab === "barcode") && (
-  <p className="mt-6 text-center text-emerald-400">
-    If this is the correct product, click "Analyze Product" below
-    to continue with your food safety analysis.
-  </p>
-)}
+      {/* Analyze Instructions */}
+      {activeTab === "search" && (
+        <p className="mt-6 text-center text-emerald-400">
+          If this is the correct product, click "Analyze Product" below
+          to continue with your food safety analysis.
+        </p>
+      )}
 
-{/* Universal Analyze Button */}
-<div className="mt-4 flex justify-center">
+      {/* Universal Analyze Button */}
+      <div className="mt-4 flex justify-center">
         <button
           onClick={onAnalyze}
           className="bg-emerald-500 hover:bg-emerald-600 transition-all duration-300

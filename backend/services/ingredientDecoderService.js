@@ -1,4 +1,6 @@
-
+const {
+  explainUnknownIngredient,
+} = require("./geminiIngredientService");
 const IngredientReference = require("../models/IngredientReference");
 
 function cleanText(value) {
@@ -56,7 +58,7 @@ async function findByName(name) {
   return reference;
 }
 
-async function decodeIngredient(ingredient) {
+async function decodeIngredientFromReference(ingredient) {
   const originalText = cleanText(
     typeof ingredient === "string"
       ? ingredient
@@ -164,6 +166,42 @@ async function decodeIngredient(ingredient) {
     identified: false,
     note: "Check the original package. An unknown ingredient is not automatically harmful.",
   };
+}
+async function decodeIngredient(ingredient) {
+  const result = await decodeIngredientFromReference(ingredient);
+
+  // Keep existing verified explanations unchanged.
+  if (result.identified) {
+    return result;
+  }
+
+  // Do not send empty ingredient names to Gemini.
+  if (!result.originalName) {
+    return result;
+  }
+
+  // For partially recognised additive codes, explain only unknown codes.
+  const unknownCodes = result.note?.match(/E\d+[A-Z]?/gi) || [];
+
+  const ingredientToExplain = unknownCodes.length > 0
+    ? unknownCodes.join(", ")
+    : result.originalName;
+
+  try {
+    const aiResult = await explainUnknownIngredient(ingredientToExplain);
+
+    return {
+      ...result,
+      category: aiResult.category,
+      explanation: aiResult.explanation,
+      generatedBy: aiResult.generatedBy,
+    };
+  } catch (error) {
+    console.error("Gemini ingredient explanation failed:", error.message);
+
+    // If Gemini fails, retain the original database result.
+    return result;
+  }
 }
 
 async function decodeIngredients(ingredients) {

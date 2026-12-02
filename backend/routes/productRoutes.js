@@ -126,14 +126,12 @@ router.get("/search", async (req, res) => {
     // 5. Return product to frontend
     res.json(savedProduct);
   } catch (error) {
-    console.error(
-      "Name search failed:",
-      error.message
-    );
+  console.error("Name search failed:", error);
 
-    res.status(404).json({
-      message: "Product not found",
-    });
-  }
+  res.status(500).json({
+    success: false,
+    message: error.message,
+  });
+}
 });
 module.exports = router;
