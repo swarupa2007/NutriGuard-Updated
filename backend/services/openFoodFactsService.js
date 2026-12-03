@@ -17,9 +17,9 @@ async function getProductByBarcode(barcode) {
 
   const data = await response.json();
 
-  if (data.status !== 1 || !data.product) {
-    throw new Error(`No product found for barcode ${barcode}`);
-  }
+  if (!data.product || !data.code) {
+  throw new Error(`No product found for barcode ${barcode}`);
+}
 
   return data;
 }
