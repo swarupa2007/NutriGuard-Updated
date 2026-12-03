@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Upload, Camera } from "lucide-react";
-
+import API_BASE_URL from "../../config/api";
 function OCRTab({ setSelectedProduct, onProductConfirmed }) {
   const [productName, setProductName] = useState("");
   const [brand, setBrand] = useState("");
@@ -95,7 +95,7 @@ const [decodedIngredients, setDecodedIngredients] = useState([]);
       );
 
       const response = await fetch(
-        "http://localhost:5000/api/ocr/upload",
+         `${API_BASE_URL}/api/ocr/upload`,
         {
           method: "POST",
           body: formData,
@@ -488,7 +488,7 @@ return;
     onClick={async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/ingredients/decode-batch",
+  `${API_BASE_URL}/api/ingredients/decode-batch`,
           {
             method: "POST",
             headers: {

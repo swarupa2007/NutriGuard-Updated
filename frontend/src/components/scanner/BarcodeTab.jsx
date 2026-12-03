@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ScanLine } from "lucide-react";
-
+import API_BASE_URL from "../../config/api";
 function BarcodeTab({ setSelectedProduct, onBarcodeResult }) {
 
   const [barcode, setBarcode] = useState("");
@@ -19,10 +19,9 @@ function BarcodeTab({ setSelectedProduct, onBarcodeResult }) {
 
     try {
 
-      const response = await fetch(
-        `http://localhost:5000/api/products/barcode/${barcode}`
-      );
-
+     const response = await fetch(
+  `${API_BASE_URL}/api/products/barcode/${barcode}`
+);
       if (!response.ok) {
         throw new Error("Product not found");
       }

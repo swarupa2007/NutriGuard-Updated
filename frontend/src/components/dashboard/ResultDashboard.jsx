@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import analyzeProduct from "../../data/analysisRules";
 import { decodeIngredients } from "../../data/ingredientDecoder";
-
+import API_BASE_URL from "../../config/api";
 function ResultDashboard({
   selectedUser,
   conditions = {},
@@ -84,7 +84,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/ingredients/decode-batch",
+         `${API_BASE_URL}/api/ingredients/decode-batch`,
         {
           method: "POST",
           headers: {

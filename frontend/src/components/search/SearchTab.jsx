@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import demoProducts from "../../data/demoProducts";
-
+import API_BASE_URL from "../../config/api";
 function SearchTab({ setSelectedProduct, onSearchResult }) {
   const [productName, setProductName] = useState("");
   const [product, setProduct] = useState(null);
@@ -83,7 +83,7 @@ function SearchTab({ setSelectedProduct, onSearchResult }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/products/search?name=${encodeURIComponent(
+          `${API_BASE_URL}/api/products/search?name=${encodeURIComponent(
           selectedDemoProduct.name
         )}`
       );
